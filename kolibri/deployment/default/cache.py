@@ -30,7 +30,7 @@ process_cache = {
     "SHARDS": CACHE_SHARDS,
     "OPTIONS": {
         "MAX_ENTRIES": cache_options["CACHE_MAX_ENTRIES"],
-        # Pin pickle protocol for Python 2 compatibility
+        # Pin pickle protocol for cross-version data compatibility
         "disk_pickle_protocol": pickle_protocol,
     },
 }
@@ -45,7 +45,7 @@ if cache_options["CACHE_BACKEND"] == "redis":
         "OPTIONS": {
             "PASSWORD": cache_options["CACHE_PASSWORD"],
             "MAX_ENTRIES": cache_options["CACHE_MAX_ENTRIES"],
-            # Pin pickle protocol for Python 2 compatibility
+            # Pin pickle protocol for cross-version data compatibility
             "PICKLE_VERSION": pickle_protocol,
             "CONNECTION_POOL_CLASS": "redis.BlockingConnectionPool",
             "CONNECTION_POOL_CLASS_KWARGS": {

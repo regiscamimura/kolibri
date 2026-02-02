@@ -99,8 +99,7 @@ def app_is_enabled():
 DEFAULT_DEMOGRAPHIC_FIELDS_KEY = "default_demographic_field_schema"
 
 
-# '"optional":True' is obsolete but needed while we keep using an
-# old json_schema_validator version compatible with python 2.7
+# '"optional":True' is needed by the legacy json_schema_validator version
 extra_settings_schema = {
     "type": "object",
     "properties": {

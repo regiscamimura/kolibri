@@ -313,11 +313,9 @@ def cache_option(value):
         raise VdtValueError(value)
 
 
-class LazyImportFunction(object):
+class LazyImportFunction:
     """
     A function wrapper that will import a module when called.
-    We may be able to drop this when Python 2.7 support is dropped
-    and use Python LazyLoader module machinery instead.
     """
 
     def __init__(self, module_name):
@@ -788,8 +786,8 @@ base_option_spec = {
             "type": "integer",
             "default": 2,
             "description": """
-                Which Python pickle protocol to use. Pinned to 2 for now to provide maximal cross-Python version compatibility.
-                Can safely be set to a higher value for deployments that will never change Python versions.
+                Which Python pickle protocol to use. Pinned to 2 for cross-version data compatibility.
+                Can safely be set to a higher value for new deployments.
             """,
         }
     },
